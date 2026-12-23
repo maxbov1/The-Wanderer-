@@ -1,0 +1,42 @@
+{
+ "title": "Hard landing",
+ "format": "3.134",
+ "target": 2,
+ "body": "legs[0]",
+ "inputs": [
+  "(300 g as mass) * newtons_per_gram * 3",
+  "legs.splay",
+  "legs.drop"
+ ],
+ "partMaterial": "PA12-CF",
+ "madeFor": {
+  "loads": "source=d3onosq2166136261;axis=z;parts=1y3aj,4,0 2exv5,4,0 3ryhm,1,0 4h9r5,4,0 7kteo,1,0 7w25x,1,0 czyni,28,1 ftixl,4,0 kfcbe,4,0 lz916,1,1 n3jws,1,0 ow00m,3,0 pqqrd,1,0 qusya,1,0 rvjac,1,0 stak5,1,0 talwn,8,0 tci8a,1,0 u9gvl,4,0 v3fcz,4,1 v46oo,4,0 x0iop,1,0 yn7b3,1,1 yud2a,1,0;czyni:contact=-4,46.5,-0.9,2.9 -5.5,5.5,-1.9,1.9 -38,0,-3.8,0;lz916:contact=-4,46.5,-4,17.9 -5.5,5.5,-5.5,5.5 -38,0,-15,0;v3fcz:contact=-4,46.5,44.3,46.5 -5.5,5.5,-5.5,5.5 -38,0,-17.1,-11.4;yn7b3:contact=-4,46.5,-4,36.3 -5.5,5.5,-5.5,5.5 -38,0,0,0;yn7b3:material=PA12-CF;lz916:material=LW-ASA;(300 g as mass) * newtons_per_gram * 3=8.825985;legs.splay=42;legs.drop=38;#=5j9qzd",
+  "touches": "0=1;0:yn7b3=1;0:lz916=1;1=0",
+  "strength": "formed=",
+  "answer": "source=d3onosq2166136261;axis=z;solid=960685534;strength=1862603971;up=[0,0,1];asked=1349144408;seconds=10"
+ },
+ "partBox": [
+  [-4,-5.5,-38],
+  [46.5,5.5,0]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 1,
+ "clamps": [
+  {
+   "name": "Arm socket",
+   "faces": [
+    "pad flat [0,0,1] from [-4,-5.5,0] to [10,5.5,0] 0t7z-lpm3-96-@m3b4"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Landing",
+   "faces": [
+    "foot flat [0,0,-1] from [37.5,-4.5,-38] to [46.5,4.5,-38] 0t7z-lpm3-78-@oor3"
+   ],
+   "newtons": [0,0,9]
+  }
+ ]
+}

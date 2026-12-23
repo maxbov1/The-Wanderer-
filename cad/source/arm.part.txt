@@ -1,0 +1,13 @@
+partdown 2
+part "Arm tube" {
+  material "Carbon fiber tube" (density: 0.00155 g/mm3)
+  color "#1f2124"
+  bought
+  designation "Pultruded carbon tube 5 x 3 mm, {length} long"
+  param length: length = 84 in 70..120 "Tube length"
+  // Tube does the bending work, because printed nylon is too flexible
+  sketch ring_plan on xy { ring = circle(d: 5) - circle(d: 3) }
+  tube_body = extrude(ring_plan, length)
+  frame root = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame tip = place(origin: [0, 0, length], z: [0, 0, 1], x: [1, 0, 0])
+}

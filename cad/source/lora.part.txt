@@ -1,0 +1,17 @@
+partdown 2
+part "LoRa radio and processor" {
+  mass 6 g
+  bought
+  designation "Small ESP32-S3 board with SX1262 LoRa module and antenna"
+  color "#2c5a4a"
+  // rough: stacked boards, 21 x 17.8 mm
+  sketch pcb_plan on xy { pcb = rect(21, 17.8, corner: 1.5) }
+  pcb = extrude(pcb_plan, 1.2)
+  sketch can_plan on pcb.top { can = rect(12, 11, center: [-2, 0], corner: 0.8) }
+  can = extrude(can_plan, 3)
+  sketch antenna_plan on pcb.top { antenna = circle(d: 3, center: [8, 0]) }
+  antenna = extrude(antenna_plan, 18)
+  color can "#c9ced6"
+  color antenna "#23262b"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

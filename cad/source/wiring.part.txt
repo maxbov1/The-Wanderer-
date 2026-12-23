@@ -1,0 +1,12 @@
+partdown 2
+part "Wiring and connectors" {
+  mass 12 g
+  bought
+  designation "Power plug, silicone wire and small connectors"
+  color "#d9a021"
+  // rough: only the battery plug is drawn; the mass covers all the wire
+  sketch plug_plan on xy { plug = polygon([[-8, -5], [8, -5], [8, 3], [6, 5], [-6, 5], [-8, 3]]) }
+  plug = extrude(plug_plan, 8)
+  contacts = hole(plug.right, at: [[-2, 4], [2.2, 4]], d: 2, depth: 5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

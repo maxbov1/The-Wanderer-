@@ -1,0 +1,11 @@
+partdown 2
+part "Seal" {
+  mass 5 g
+  bought
+  designation "Silicone ring 98 x 94 x 1 mm, plus board coating"
+  color "#7b8791"
+  // rough: the mass also covers waterproof coating on the boards
+  sketch ring_plan on xy { ring = circle(d: 98) - circle(d: 94) }
+  ring = extrude(ring_plan, 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

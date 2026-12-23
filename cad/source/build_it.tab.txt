@@ -1,0 +1,641 @@
+{
+ "title": "Build it",
+ "about": "Parts, weights and assembly, step by step",
+ "show": "build",
+ "format": "3.134",
+ "made": {
+  "arm.part": "saw",
+  "pin.part": "saw"
+ },
+ "inputs": [
+  "hub.tube_d = 5 mm",
+  "80 mm <= arm.length <= 90 mm",
+  "9 mm <= pin.length <= 10.5 mm",
+  "1.4 mm <= dome.wall <= 2 mm",
+  "1.4 mm <= belly.wall <= 2 mm"
+ ],
+ "buy": [
+  {
+   "name": "Pultruded carbon tube, 5 × 3 mm, 500 mm",
+   "size": [
+    "500 mm",
+    "5 mm",
+    "5 mm"
+   ],
+   "color": "#1f2124",
+   "kerf": 1.5,
+   "pieces": [
+    {
+     "part": "arm.part",
+     "name": "Arm tube"
+    }
+   ],
+   "step": {
+    "mark": {
+     "title": "Mark the four arm tubes",
+     "note": "Mark each on a ring of masking tape. The tape also stops splinters."
+    },
+    "title": "Cut the arm tubes",
+    "note": "Carbon dust harms lungs. Wear a P100 mask and glasses, and cut wet or with a vacuum.\nUse a fine hacksaw and roll the tube as you cut.\nSand the ends wet, then wipe clean.",
+    "with": "hand"
+   }
+  },
+  {
+   "name": "Stainless rod, 1.5 mm, 300 mm",
+   "size": [
+    "300 mm",
+    "1.5 mm",
+    "1.5 mm"
+   ],
+   "color": "#c4c8cd",
+   "kerf": 1,
+   "pieces": [
+    {
+     "part": "pin.part",
+     "name": "Hinge pin"
+    }
+   ],
+   "step": {
+    "mark": {
+     "title": "Mark the eight hinge pins",
+     "note": "Use a fine marker."
+    },
+    "title": "Cut the hinge pins",
+    "note": "Clamp the rod and cut with a hacksaw. Wear glasses, since short ends can fly.\nFile both ends smooth and slightly rounded.",
+    "with": "hand"
+   }
+  },
+  {
+   "name": "{material} filament",
+   "parts": [
+    "hub.part",
+    "petal.part",
+    "mount.part",
+    "leg.part"
+   ],
+   "note": "About {grams as mass}, for: {parts}. Dry it first. Needs a hardened nozzle.",
+   "inputs": [
+    "material = PA12-CF"
+   ]
+  },
+  {
+   "name": "{material} foaming filament, sand",
+   "parts": [
+    "dome.part",
+    "belly.part"
+   ],
+   "note": "About {grams as mass}, for: {parts}. Print a test cube to set the foaming. Ventilate the room while printing.",
+   "inputs": [
+    "material = LW-ASA"
+   ]
+  },
+  {
+   "name": "30-minute epoxy",
+   "note": "For arms, mounts and servo horns"
+  },
+  {
+   "name": "Neutral-cure silicone, clear",
+   "note": "For cells, windows and cable slots"
+  },
+  {
+   "name": "Thin double-sided foam tape"
+  },
+  {
+   "name": "Waterproof board coating",
+   "note": "Silicone type, brush on"
+  },
+  {
+   "name": "Solder, flux and heat-shrink tube"
+  },
+  {
+   "name": "Small cable ties"
+  }
+ ],
+ "tools": [
+  "Fine hacksaw",
+  "Small round and flat files",
+  "1.3 mm hex key",
+  "1.6 mm drill bit",
+  "Soldering iron",
+  "Multimeter",
+  "Smoke stopper",
+  "Servo tester",
+  "Scale that reads 0.1 g",
+  "P100 mask and safety glasses",
+  "Fire-resistant bag for the battery",
+  "Nitrile gloves"
+ ],
+ "steps": [
+  {
+   "title": "Lay out and weigh the parts",
+   "note": "Group the parts and compare each group with its expected weight.\nFrame (hub, arms, mounts, legs): {hub.grams + arms.grams + mounts.grams + legs.grams + leg_screws.grams as mass}, total {hub.grams + arms.grams + mounts.grams + legs.grams + leg_screws.grams as mass}\nFlight (motors, propellers, board): {motors.grams + motor_screws_a.grams + motor_screws_b.grams + motor_screws_c.grams + motor_screws_d.grams + props_a.grams + props_b.grams + board.grams + board_screws.grams as mass}, total {hub.grams + arms.grams + mounts.grams + legs.grams + leg_screws.grams + motors.grams + motor_screws_a.grams + motor_screws_b.grams + motor_screws_c.grams + motor_screws_d.grams + props_a.grams + props_b.grams + board.grams + board_screws.grams as mass}\nPower (battery, solar petals, charger, wiring): {battery.grams + cells.grams + petals.grams + horns.grams + servos.grams + pins_left.grams + pins_right.grams + charger.grams + wiring.grams as mass}, total {hub.grams + arms.grams + mounts.grams + legs.grams + leg_screws.grams + motors.grams + motor_screws_a.grams + motor_screws_b.grams + motor_screws_c.grams + motor_screws_d.grams + props_a.grams + props_b.grams + board.grams + board_screws.grams + battery.grams + cells.grams + petals.grams + horns.grams + servos.grams + pins_left.grams + pins_right.grams + charger.grams + wiring.grams as mass}\nSenses and radio: {radio.grams + gps.grams + camera.grams + sensor.grams + locator.grams as mass}, total {hub.grams + arms.grams + mounts.grams + legs.grams + leg_screws.grams + motors.grams + motor_screws_a.grams + motor_screws_b.grams + motor_screws_c.grams + motor_screws_d.grams + props_a.grams + props_b.grams + board.grams + board_screws.grams + battery.grams + cells.grams + petals.grams + horns.grams + servos.grams + pins_left.grams + pins_right.grams + charger.grams + wiring.grams + radio.grams + gps.grams + camera.grams + sensor.grams + locator.grams as mass}\nShell and seal: {dome.grams + belly.grams + seal.grams + shell_screws.grams as mass}, total {hub.grams + arms.grams + mounts.grams + legs.grams + leg_screws.grams + motors.grams + motor_screws_a.grams + motor_screws_b.grams + motor_screws_c.grams + motor_screws_d.grams + props_a.grams + props_b.grams + board.grams + board_screws.grams + battery.grams + cells.grams + petals.grams + horns.grams + servos.grams + pins_left.grams + pins_right.grams + charger.grams + wiring.grams + radio.grams + gps.grams + camera.grams + sensor.grams + locator.grams + dome.grams + belly.grams + seal.grams + shell_screws.grams as mass}\nWrite down the real weights. Most bought-part figures are estimates.",
+   "show": [
+    "hub"
+   ]
+  },
+  {
+   "title": "Glue the arm tubes into the hub",
+   "note": "Hub, {hub.grams as mass}: the deck that carries every other part.\nArm tubes, 4 for {arms.grams as mass}: hold the motors out, stiffer than printed arms.\nWear nitrile gloves with epoxy.\nScuff the end of each tube, add epoxy to the outside, and push it fully home.\nKeep the bore clear: the motor wires run through it.\nLeave it on a flat table until cured.\nBuilt so far: {hub.grams + arms.grams as mass}",
+   "moves": [
+    {
+     "add": "arms[0]",
+     "on": "hub",
+     "from": [
+      1,
+      1,
+      0
+     ],
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "arms[1]",
+     "on": "hub",
+     "from": [
+      -1,
+      1,
+      0
+     ],
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "arms[2]",
+     "on": "hub",
+     "from": [
+      -1,
+      -1,
+      0
+     ],
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "arms[3]",
+     "on": "hub",
+     "from": [
+      1,
+      -1,
+      0
+     ],
+     "by": "press",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Glue the motor mounts on",
+   "note": "Motor mounts, 4 for {mounts.grams as mass}: join each motor to its arm.\nEpoxy each on with its flat plate level with the hub deck.\nSight across all four before the glue sets. A tilted motor wastes power.\nBuilt so far: {hub.grams + arms.grams + mounts.grams as mass}",
+   "moves": [
+    {
+     "add": "mounts[0]",
+     "on": "arms[0]",
+     "from": [
+      1,
+      1,
+      0
+     ],
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "mounts[1]",
+     "on": "arms[1]",
+     "from": [
+      -1,
+      1,
+      0
+     ],
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "mounts[2]",
+     "on": "arms[2]",
+     "from": [
+      -1,
+      -1,
+      0
+     ],
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "mounts[3]",
+     "on": "arms[3]",
+     "from": [
+      1,
+      -1,
+      0
+     ],
+     "by": "press",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Screw the legs under the hub",
+   "note": "Legs, 4 for {legs.grams as mass}: keep the propellers off the ground.\nM2 × 5 mm screws, 4 for {leg_screws.grams as mass}: cut their own thread in the hub.\nFeet point outward. Stop as soon as each screw is snug.\nBuilt so far: {hub.grams + arms.grams + mounts.grams + legs.grams + leg_screws.grams as mass}",
+   "moves": [
+    {
+     "up": "-z",
+     "add": "legs",
+     "on": "hub",
+     "from": "-z"
+    },
+    {
+     "add": "leg_screws",
+     "on": "legs",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Hang the motors under the mounts",
+   "note": "Motors, 4 for {motors.grams as mass}: turn the propellers, shafts pointing down.\nM2 × 5 mm screws, 16 for {motor_screws_a.grams + motor_screws_b.grams + motor_screws_c.grams + motor_screws_d.grams as mass}: hold the motors.\nFirst feed each motor's three wires through its arm tube into the hub. Extend them with thin 28 AWG wire if they won't fit.\nNever use longer screws. They can touch the windings and ruin the motor.\nBuilt so far: {hub.grams + arms.grams + mounts.grams + legs.grams + leg_screws.grams + motors.grams + motor_screws_a.grams + motor_screws_b.grams + motor_screws_c.grams + motor_screws_d.grams as mass}",
+   "moves": [
+    {
+     "up": "-z",
+     "add": "motors",
+     "on": "mounts",
+     "from": "-z"
+    },
+    {
+     "up": "+z",
+     "add": [
+      "motor_screws_a",
+      "motor_screws_b",
+      "motor_screws_c",
+      "motor_screws_d"
+     ],
+     "on": "mounts",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Bond the solar cells to the petals",
+   "note": "Petal frames, 4 for {petals.grams as mass}: open to charge, fold up to fly.\nSolar cells, 4 for {cells.grams as mass}: about 8 W in full sun.\nRun a thin line of silicone along the ribs and lay the cells on.\nPress gently with a flat board. Bending cracks the cells.",
+   "moves": [
+    {
+     "up": "+z",
+     "add": "cells[0]",
+     "on": "petals[0]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "cells[1]",
+     "on": "petals[1]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "cells[2]",
+     "on": "petals[2]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "cells[3]",
+     "on": "petals[3]",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Key the servo horns into the petals",
+   "note": "Servo horns, 4 for {horns.grams as mass}: turn the petals. They come with the servos.\nTrim each single-arm horn to fit the pocket in the petal's eye.\nIts arm must sit flush in the slot, since that carries the force. Add a drop of epoxy to stop it falling out, but none in the splines.",
+   "moves": [
+    {
+     "add": "horns[0]",
+     "on": "petals[0]",
+     "from": "+z",
+     "glue": true,
+     "slide": [
+      0,
+      -4,
+      0
+     ]
+    },
+    {
+     "add": "horns[1]",
+     "on": "petals[1]",
+     "from": "+z",
+     "glue": true,
+     "slide": [
+      4,
+      0,
+      0
+     ]
+    },
+    {
+     "add": "horns[2]",
+     "on": "petals[2]",
+     "from": "+z",
+     "glue": true,
+     "slide": [
+      0,
+      4,
+      0
+     ]
+    },
+    {
+     "add": "horns[3]",
+     "on": "petals[3]",
+     "from": "+z",
+     "glue": true,
+     "slide": [
+      -4,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Pin the petals to the hub",
+   "note": "Hinge pins, 8 for {pins_left.grams + pins_right.grams as mass}: the petals turn on them.\nSet a petal's two eyes between the hub's lugs.\nPush a pin in from each side, then put a tiny drop of glue on the outer end only.\nThe petal must swing freely. Ream the eyes with a 1.6 mm bit if it's stiff.\nBuilt so far: {hub.grams + arms.grams + mounts.grams + legs.grams + leg_screws.grams + motors.grams + motor_screws_a.grams + motor_screws_b.grams + motor_screws_c.grams + motor_screws_d.grams + petals.grams + cells.grams + horns.grams + pins_left.grams + pins_right.grams as mass}",
+   "moves": [
+    {
+     "add": "petals[0]",
+     "on": "hub",
+     "from": "+x"
+    },
+    {
+     "add": "pins_left[0]",
+     "on": "hub",
+     "from": "+y",
+     "by": "press"
+    },
+    {
+     "add": "pins_right[0]",
+     "on": "hub",
+     "from": "-y",
+     "by": "press"
+    },
+    {
+     "add": "petals[1]",
+     "on": "hub",
+     "from": "+y"
+    },
+    {
+     "add": "pins_left[1]",
+     "on": "hub",
+     "from": "-x",
+     "by": "press"
+    },
+    {
+     "add": "pins_right[1]",
+     "on": "hub",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "petals[2]",
+     "on": "hub",
+     "from": "-x"
+    },
+    {
+     "add": "pins_left[2]",
+     "on": "hub",
+     "from": "-y",
+     "by": "press"
+    },
+    {
+     "add": "pins_right[2]",
+     "on": "hub",
+     "from": "+y",
+     "by": "press"
+    },
+    {
+     "add": "petals[3]",
+     "on": "hub",
+     "from": "-y"
+    },
+    {
+     "add": "pins_left[3]",
+     "on": "hub",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "pins_right[3]",
+     "on": "hub",
+     "from": "-x",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Fit the petal servos",
+   "note": "Petal servos, 4 for {servos.grams as mass}: open and close the petals.\nFirst set each servo to its petal-open angle with a servo tester.\nLay the petals flat. Drop the servo between its rails on the hub, then slide it until its splines seat in the horn and its case meets the stop.\nHold the case with foam tape and a dab of silicone. Keep both off the hinge.\nLead its cable and the petal's two cell wires to the slot in the dome's rim.\nBuilt so far: {hub.grams + arms.grams + mounts.grams + legs.grams + leg_screws.grams + motors.grams + motor_screws_a.grams + motor_screws_b.grams + motor_screws_c.grams + motor_screws_d.grams + petals.grams + cells.grams + pins_left.grams + pins_right.grams + horns.grams + servos.grams as mass}",
+   "moves": [
+    {
+     "add": "servos[0]",
+     "on": "hub",
+     "from": "+z",
+     "slide": [
+      0,
+      -3.3,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": "servos[1]",
+     "on": "hub",
+     "from": "+z",
+     "slide": [
+      3.3,
+      0,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": "servos[2]",
+     "on": "hub",
+     "from": "+z",
+     "slide": [
+      0,
+      3.3,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": "servos[3]",
+     "on": "hub",
+     "from": "+z",
+     "slide": [
+      -3.3,
+      0,
+      0
+     ],
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Fix the boards to the hub",
+   "note": "Flight board, {board.grams as mass}: steadies the flight and drives the motors.\nSolar charger, {charger.grams as mass}: fills and protects the battery.\nRadio and processor, {radio.grams as mass}: decides and sends messages.\nBackup locator, {locator.grams as mass}: finds it if all else fails.\nM2 × 5 mm screws, 4 for {board_screws.grams as mass}: hold the flight board to its posts. Use the soft washers that come with it, and point its arrow at the camera side.\nThe others sit inside their corner stops, on thin foam tape.\nBuilt so far: {hub.grams + arms.grams + mounts.grams + legs.grams + leg_screws.grams + motors.grams + motor_screws_a.grams + motor_screws_b.grams + motor_screws_c.grams + motor_screws_d.grams + petals.grams + cells.grams + pins_left.grams + pins_right.grams + horns.grams + servos.grams + board.grams + board_screws.grams + charger.grams + radio.grams + locator.grams as mass}",
+   "moves": [
+    {
+     "add": "board",
+     "on": "hub",
+     "from": "+z"
+    },
+    {
+     "add": "board_screws",
+     "on": "board",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "charger",
+     "on": "hub",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "radio",
+     "on": "hub",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "locator",
+     "on": "hub",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Tape the sensors into the belly",
+   "note": "Belly shell, {belly.grams as mass}: carries the battery and closes the bottom.\nCamera, {camera.grams as mass}: looks ahead, through the round window.\nDistance sensor, {sensor.grams as mass}: measures height, through the bottom hole.\nThe distance sensor sits inside its frame on the floor.\nSeal around both with a little clear silicone. Keep it off the lenses.",
+   "moves": [
+    {
+     "add": "camera",
+     "on": "belly",
+     "from": "+z",
+     "slide": [
+      0,
+      14,
+      0
+     ]
+    },
+    {
+     "add": "sensor",
+     "on": "belly",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Tape the GPS inside the dome",
+   "note": "Dome shell, {dome.grams as mass}: sheds rain. It has no carbon in it, so radio gets through.\nGPS and compass, {gps.grams as mass}: finds position and heading.\nStick it inside the frame at the top of the dome, square patch toward the sky and arrow forward.",
+   "moves": [
+    {
+     "up": "-z",
+     "add": "gps",
+     "on": "dome",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Solder the cables",
+   "note": "Wiring, {wiring.grams as mass} in all. Keep the battery unplugged, and cover the cells: they are live in light.\nMotors: three wires each, from inside the arm tubes, to the flight board.\nCells: to the charger input. Each petal gives about 3.5 V, so group them to suit your charger.\nBattery and balance leads: through the charger, then to the board. Check first that the charger is rated for the full motor current, estimated at 15 A or more. If it is not, stop here.\nServos, GPS, camera and sensor: follow each board's own wiring sheet.\nLeave slack at every hinge.\nSolder in fresh air.",
+   "show": [
+    "hub"
+   ]
+  },
+  {
+   "title": "Test it with no propellers",
+   "note": "Do this before you close the shell. Check for shorts with a meter first.\nPower the board through a smoke stopper.\nCheck that all petals open and close together, and that the motors only run with the petals closed.\nSet each motor's direction in the flight software, as its motor map shows.\nUnplug the battery when you finish.",
+   "show": [
+    "hub"
+   ]
+  },
+  {
+   "title": "Put the battery in the belly",
+   "note": "Battery, {battery.grams as mass}: the heaviest part, about 12 Wh. Keep it unplugged.\nPower plug and cables: tuck them behind the battery.\nSet the battery between its four stops, on foam tape. Don't force a pack that is too big.\nDon't use a pack that is swollen, dented or hot.",
+   "moves": [
+    {
+     "up": "+z",
+     "add": "battery",
+     "on": "belly",
+     "from": "+z"
+    },
+    {
+     "add": "wiring",
+     "on": "belly",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the propellers, battery unplugged",
+   "note": "Propellers, 4 for {props_a.grams + props_b.grams as mass}: two turn clockwise, two counterclockwise.\nThe battery must be unplugged, with its plug in sight.\nMatch each propeller to its motor's direction. The lettering faces up, toward the motor, so that air goes down.\nPress on, and lock with the small screws that come with the motors.\nBuilt so far: {hub.grams + arms.grams + mounts.grams + legs.grams + leg_screws.grams + motors.grams + motor_screws_a.grams + motor_screws_b.grams + motor_screws_c.grams + motor_screws_d.grams + petals.grams + cells.grams + pins_left.grams + pins_right.grams + horns.grams + servos.grams + board.grams + board_screws.grams + charger.grams + radio.grams + locator.grams + belly.grams + camera.grams + sensor.grams + battery.grams + wiring.grams + props_a.grams + props_b.grams as mass}",
+   "moves": [
+    {
+     "up": "-z",
+     "add": [
+      "props_a",
+      "props_b"
+     ],
+     "on": "motors",
+     "from": "-z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Close the shell",
+   "note": "Seal, {seal.grams as mass} with board coating: keeps rain out of the joint.\nM2 × 14 mm screws, 4 for {shell_screws.grams as mass}: clamp belly, hub and dome together.\nBrush waterproof coating on the tested boards first. Mask plugs, the barometer and the camera.\nFirst close it with the battery unplugged, hold it by two opposite arms, and check that it hangs level.\nThis design has no power switch, so once the battery is plugged in, treat the propellers as live.\nOpen the belly, plug the battery in, and close it again. Keep hands, hair and sleeves clear of all four propellers.\nBring each cable through its slot in the dome rim, then fill the four slots with silicone.\nBuilt so far: {hub.grams + arms.grams + mounts.grams + legs.grams + leg_screws.grams + motors.grams + motor_screws_a.grams + motor_screws_b.grams + motor_screws_c.grams + motor_screws_d.grams + petals.grams + cells.grams + pins_left.grams + pins_right.grams + horns.grams + servos.grams + board.grams + board_screws.grams + charger.grams + radio.grams + locator.grams + belly.grams + camera.grams + sensor.grams + battery.grams + wiring.grams + dome.grams + gps.grams + seal.grams + shell_screws.grams + props_a.grams + props_b.grams as mass}",
+   "moves": [
+    {
+     "add": "seal",
+     "on": "hub",
+     "from": "+z"
+    },
+    {
+     "add": "dome",
+     "on": "seal",
+     "from": "+z"
+    },
+    {
+     "up": "-z",
+     "add": "belly",
+     "on": "hub",
+     "from": "-z"
+    },
+    {
+     "add": "shell_screws",
+     "on": "belly",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Weigh it and check the area",
+   "note": "Expected weight: {all.grams as mass}. Real builds usually come out heavier.\nKeep hands off the propellers: the battery is now live. To make it safe to handle, open the belly and unplug it.\nMake first flights short, over soft ground, with a pilot ready on a transmitter, eye protection on and people well back.\nCheck your local drone rules. In the US, 250 g or more needs registration.",
+   "show": [
+    "hub"
+   ]
+  }
+ ]
+}

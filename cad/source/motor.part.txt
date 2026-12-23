@@ -1,0 +1,24 @@
+partdown 2
+part "Motor, 1404" {
+  mass 9.34 g
+  bought
+  designation "1404 brushless motor, about 9.3 g"
+  color "#8f959c"
+  // rough: outline of a typical 1404 motor
+  sketch base_plan on xy { base = circle(d: 15) }
+  base = extrude(base_plan, 2.4)
+  sketch stator_plan on xy(2) { core = circle(d: 13.4) }
+  stator = extrude(stator_plan, 1.6)
+  sketch bell_plan on xy(3) { bell = circle(d: 17.9) }
+  bell = extrude(bell_plan, 9)
+  bell_edge = fillet(edges(bell.top, bell.sides), 1.5)
+  // Cooling windows in the bell
+  sketch vent_plan on bell.top { vents = spin(slot(from: [4.2, 0], to: [6.6, 0], width: 2.4), count: 6) }
+  vents = cut(vent_plan, depth: 2.5)
+  taps = hole(base.bottom, at: [[3.2, 3.2], [3.2, -3.2], [-3.2, 3.2], [-3.2, -3.2]], thread: "M2", depth: 2.6)
+  sketch shaft_plan on bell.top { shaft = circle(d: 1.5) }
+  shaft = extrude(shaft_plan, 5)
+  color bell.sides "#b4532a"
+  frame base_seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame spin_axis = place(origin: [0, 0, 12], z: [0, 0, 1], x: [1, 0, 0])
+}

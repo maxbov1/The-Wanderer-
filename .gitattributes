@@ -1,0 +1,4 @@
+*.stl binary
+*.step -diff
+*.md text
+*.csv text

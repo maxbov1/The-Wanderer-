@@ -1,0 +1,14 @@
+partdown 2
+part "Servo horn" {
+  mass 0.2 g
+  bought
+  designation ""
+  color "#f0ede4"
+  // rough: trim the horn that comes with the servo to this shape
+  sketch arm_plan on xy { outline = circle(d: 4.7) + slot(from: [0, 0], to: [7, -1.6], width: 3) }
+  arm = extrude(arm_plan, 1.6, down: true)
+  sketch collar_plan on xy { collar = circle(d: 4.7) }
+  collar = extrude(collar_plan, 2.1)
+  spline_hole = hole(collar.top, at: [0, 0], d: 2.6, depth: 3.2)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

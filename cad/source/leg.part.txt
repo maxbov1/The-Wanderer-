@@ -1,0 +1,21 @@
+partdown 2
+part "Leg" {
+  material "PA12-CF" (density: 0.00106 g/mm3)
+  color "#b4532a"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  param drop: length = 38 in 32..60 "Leg height"
+  param splay: length = 42 in 30..50 "Foot reach outward"
+  param thick: length = 5.6 in 4..8 "Strut thickness"
+  // Pad that screws under the arm socket
+  sketch pad_plan on xy { pad = rect(14, 11, center: [3, 0], corner: 1.5) }
+  pad = extrude(pad_plan, 2.5, down: true)
+  // Strut passes inside the propeller, then kicks out for a wide stance
+  strut = tube(along: [[7.0, 0, -1.2], [8.4, 0, -8], [21, 0, -drop * 0.6], [splay, 0, -drop + 2.5]], d: thick, bend: 8)
+  sketch foot_round on xy(-drop) { foot = circle(d: 9, center: [splay, 0]) }
+  foot = extrude(foot_round, 3.5)
+  screw = hole(pad.bottom, at: [1, 0], d: 2.2)
+  frame print_bed = place(pad.front, at: [0, 0])
+  frame bolt = place(origin: [1, 0, -2.5], z: [0, 0, -1])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

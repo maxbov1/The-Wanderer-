@@ -1,0 +1,265 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "3.134",
+ "physics": 7,
+ "result": "simulated",
+ "place": "desert",
+ "design": {
+  "hollow": []
+ },
+ "air": {},
+ "joints": {
+  "prop_1": {
+   "sound": "motor"
+  },
+  "prop_2": {
+   "sound": "motor"
+  },
+  "prop_3": {
+   "sound": "motor"
+  },
+  "prop_4": {
+   "sound": "motor"
+  },
+  "petal_1": {
+   "sound": "motor"
+  }
+ },
+ "props": {
+  "rockA": {
+   "material": "Sandstone",
+   "fixed": true,
+   "shapes": [
+    {
+     "ball": [
+      420,
+      330,
+      150
+     ],
+     "at": [
+      -330,
+      260,
+      20
+     ],
+     "finish": "stone",
+     "color": "#b8733f"
+    }
+   ]
+  },
+  "rockB": {
+   "material": "Sandstone",
+   "fixed": true,
+   "shapes": [
+    {
+     "ball": [
+      260,
+      220,
+      190
+     ],
+     "at": [
+      640,
+      300,
+      30
+     ],
+     "finish": "stone",
+     "color": "#a8602f"
+    }
+   ]
+  },
+  "pebbles": {
+   "model": "stone",
+   "at": [
+    -240,
+    -170,
+    0
+   ],
+   "copies": [
+    {
+     "at": [
+      60,
+      420,
+      0
+     ]
+    },
+    {
+     "at": [
+      620,
+      -60,
+      0
+     ],
+     "turn": [
+      0,
+      0,
+      80
+     ]
+    },
+    {
+     "at": [
+      250,
+      380,
+      0
+     ],
+     "turn": [
+      0,
+      0,
+      150
+     ]
+    }
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   -22,
+   12
+  ],
+  "at": [
+   160,
+   20,
+   150
+  ],
+  "span": 800
+ },
+ "scenes": [
+  {
+   "title": "Hop and recharge",
+   "seconds": 13.5,
+   "expect": [
+    "design stays upright",
+    "travel of hub over 200 mm"
+   ],
+   "inputs": [
+    "all.grams < (450 g as mass)"
+   ],
+   "steps": [
+    {
+     "t": 0.5,
+     "for": 1.2,
+     "drive": "petal_1",
+     "to": 90,
+     "hold": 999,
+     "button": "Hop to the next rock"
+    },
+    {
+     "t": 1.8,
+     "for": 2.4,
+     "fly": [
+      0,
+      0,
+      290
+     ],
+     "spinSpeed": "20000 rpm"
+    },
+    {
+     "t": 4.6,
+     "for": 2.6,
+     "fly": [
+      340,
+      40,
+      300
+     ],
+     "spinSpeed": "20000 rpm"
+    },
+    {
+     "t": 7.8,
+     "for": 2,
+     "fly": [
+      340,
+      40,
+      75
+     ],
+     "spinSpeed": "20000 rpm"
+    },
+    {
+     "t": 10,
+     "for": 0.3,
+     "fly": [
+      340,
+      40,
+      60
+     ],
+     "spinSpeed": 0
+    },
+    {
+     "t": 11.2,
+     "for": 1.6,
+     "drive": "petal_1",
+     "to": 0,
+     "button": "Open to the sun"
+    }
+   ]
+  },
+  {
+   "title": "Desert gust",
+   "seconds": 4.5,
+   "camera": {
+    "from": [
+     -22,
+     12
+    ],
+    "at": [
+     "design",
+     0,
+     0,
+     20
+    ],
+    "span": 680
+   },
+   "air": {
+    "wind": {
+     "velocity": [
+      0,
+      0,
+      0
+     ],
+     "gusts": 0.15
+    }
+   },
+   "expect": [
+    "travel of hub over 300 mm",
+    "design may tip"
+   ],
+   "inputs": [
+    "all.grams < (450 g as mass)"
+   ],
+   "sliders": [
+    {
+     "name": "Wind",
+     "id": "v",
+     "range": [
+      0,
+      "100 km/h"
+     ],
+     "value": "60 km/h",
+     "step": "5 km/h",
+     "shownAs": "speed (km/h)"
+    }
+   ],
+   "steps": [
+    {
+     "t": 0.3,
+     "for": 0.6,
+     "blow": "wind",
+     "velocity": [
+      "v",
+      0,
+      0
+     ],
+     "button": "Let the gust hit"
+    },
+    {
+     "t": 1.7,
+     "for": 0.4,
+     "blow": "wind",
+     "velocity": [
+      0,
+      0,
+      0
+     ],
+     "button": "Calm the wind"
+    }
+   ]
+  }
+ ]
+}

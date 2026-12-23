@@ -1,0 +1,17 @@
+partdown 2
+part "Solar charger" {
+  mass 8 g
+  bought
+  designation "2-cell solar charger with battery protection and balancing"
+  color "#7a2f3a"
+  // rough: no exact board chosen yet
+  sketch pcb_plan on xy { pcb = rect(30, 16, corner: 1.5) }
+  pcb = extrude(pcb_plan, 1.4)
+  sketch coil_plan on pcb.top { coil = rect(8, 8, center: [-7, 0], corner: 1) }
+  coil = extrude(coil_plan, 4)
+  sketch chip_plan on pcb.top { chips = rect(4, 4, center: [3, 3]) + rect(5, 3, center: [3, -4]) + rect(3, 10, center: [11.5, 0]) }
+  chips = extrude(chip_plan, 1.4)
+  color coil "#4a4d52"
+  color chips "#c9ced6"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

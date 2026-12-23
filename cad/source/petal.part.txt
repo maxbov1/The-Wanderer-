@@ -1,0 +1,45 @@
+partdown 2
+part "Petal frame" {
+  material "PA12-CF" (density: 0.00106 g/mm3)
+  color "#4b4a4c"
+  made by print(walls: 3, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  param width: length = 104 in 80..106 "Petal width"
+  param reach: length = 113 in 80..120 "Hinge to tip"
+  param thick: length = 1.6 in 1.2..3 "Frame thickness"
+  let cx = (6 + reach) / 2
+  let cw = (width - 15) / 2
+  let ch = (reach - 6 - 20) / 3
+  // Open frame, so the cells are supported but the petal stays light
+  sketch frame_plan on xy(-4) {
+    whole = rect(reach - 6, width, center: [cx, 0], corner: [3, 34, 34, 3])
+    inner = rect(reach - 16, width - 10, center: [cx, 0], corner: [2, 29, 29, 2])
+    spine = rect(reach - 8, 5, center: [cx, 0])
+    rib_a = rect(3, width - 4, center: [6 + (reach - 6) * 0.36, 0])
+    rib_b = rect(3, width - 4, center: [6 + (reach - 6) * 0.68, 0])
+    root = rect(9, width - 8, center: [12, 0])
+    notch = rect(8, 57, center: [4.5, 0])
+    outline = whole - inner + spine + rib_a + rib_b + root - notch
+  }
+  frame_plate = extrude(frame_plan, thick)
+  // Knuckles that turn on the hinge pins and the servo shaft
+  sketch knuckle_plan on xz(-21) {
+    eye = circle(r: 3.5)
+    arm = polygon([[0, -4], [14, -4], [11.5, -2.4], [2.5, 2.4], [0, 0]])
+    outline = eye + arm - circle(d: 1.7)
+  }
+  knuckle_one = extrude(knuckle_plan, 7)
+  sketch knuckle_plan_two on xz(14) {
+    eye = circle(r: 3.5)
+    arm = polygon([[0, -4], [14, -4], [11.5, -2.4], [2.5, 2.4], [0, 0]])
+    outline = eye + arm - circle(d: 1.7)
+  }
+  knuckle_two = extrude(knuckle_plan_two, 7)
+  // Keyed pocket: the servo horn's arm turns the petal, so glue carries no torque
+  sketch horn_plan on xz(-14) { outline = circle(d: 5) + slot(from: [0, 0], to: [7, -1.6], width: 3.3) }
+  horn_pocket = cut(horn_plan, depth: 1.8)
+  frame print_bed = place(frame_plate.bottom, at: [0, 0])
+  frame pin = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame horn = place(origin: [0, 14, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame cell_seat = place(origin: [0, 0, -4 + thick], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,27 @@
+partdown 2
+part "Motor mount" {
+  material "PA12-CF" (density: 0.00106 g/mm3)
+  color "#4b4a4c"
+  made by print(walls: 4, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  param plate: length = 3 in 2.4..5 "Motor plate thickness"
+  // Disc the motor bolts up against
+  sketch plate_plan on xy(-5) { outline = round(circle(d: 19) + rect(22, 9.5, center: [-11, 0]), 2) }
+  plate_body = extrude(plate_plan, plate)
+  // Collar that grips the arm tube
+  sketch collar_plan on yz(-24) { collar = circle(d: 9.5) }
+  collar = extrude(collar_plan, 16.5)
+  sketch bore_plan on yz(-24) { bore = circle(d: 5.2) }
+  tube_bore = cut(bore_plan, from: -16, depth: 16.1)
+  sketch wire_plan on yz(-24) { ring = circle(d: 3) }
+  wire_way = cut(wire_plan, from: -20, depth: 20)
+  screws = hole(plate_body.top, at: [[3.2, 3.2], [3.2, -3.2], [-3.2, 3.2], [-3.2, -3.2]], d: 2.2)
+  shaft_relief = hole(plate_body.top, at: [0, 0], d: 4)
+  frame print_bed = place(plate_body.bottom, at: [0, 0])
+  frame socket = place(origin: [-8, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
+  frame motor = place(origin: [0, 0, -5], z: [0, 0, -1], x: [1, 0, 0])
+  frame bolt_a = place(origin: [3.2, 3.2, -5 + plate], z: [0, 0, 1])
+  frame bolt_b = place(origin: [3.2, -3.2, -5 + plate], z: [0, 0, 1])
+  frame bolt_c = place(origin: [-3.2, 3.2, -5 + plate], z: [0, 0, 1])
+  frame bolt_d = place(origin: [-3.2, -3.2, -5 + plate], z: [0, 0, 1])
+}

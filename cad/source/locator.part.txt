@@ -1,0 +1,15 @@
+partdown 2
+part "Backup locator" {
+  mass 4 g
+  bought
+  designation "Self-powered tracker beacon, about 4 g"
+  color "#e6e3da"
+  // rough: no exact beacon chosen yet
+  sketch disc_plan on xy { disc = circle(d: 22) }
+  disc = extrude(disc_plan, 5)
+  soft_edge = fillet(edges(disc.top, disc.sides), 1.4)
+  sketch ring_plan on disc.top { ring = circle(d: 13) - circle(d: 11.6) }
+  ring = cut(ring_plan, depth: 0.4)
+  color ring.floor "#b4532a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

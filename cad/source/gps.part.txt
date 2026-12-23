@@ -1,0 +1,13 @@
+partdown 2
+part "GPS and compass" {
+  mass 3 g
+  bought
+  designation "M10 micro GPS with compass, 17 x 12 x 5 mm"
+  color "#2b3f73"
+  sketch pcb_plan on xy { pcb = rect(17, 12, corner: 1) }
+  pcb = extrude(pcb_plan, 1.4)
+  sketch patch_plan on pcb.top { patch = rect(11, 11, corner: 0.6) }
+  patch = extrude(patch_plan, 3.6)
+  color patch "#d8c9a8"
+  frame top_pad = place(origin: [0, 0, 5], z: [0, 0, 1], x: [1, 0, 0])
+}

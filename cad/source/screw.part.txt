@@ -1,0 +1,15 @@
+partdown 2
+part "Screw M2" {
+  material "304 stainless"
+  color "#c4c8cd"
+  bought
+  designation "M2 x {length} button head"
+  param length: length = 5 in 3..20 "Screw length"
+  sketch head_plan on xy { head = circle(d: 3.8) }
+  head = extrude(head_plan, 1.3)
+  head_edge = fillet(edges(head.top, head.sides), 0.7)
+  sketch shank_plan on xy { shank = circle(d: 2) }
+  shank = extrude(shank_plan, length, down: true)
+  drive = hole(head.top, at: [0, 0], d: 1.3, depth: 0.8)
+  frame under_head = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

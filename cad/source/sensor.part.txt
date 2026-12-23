@@ -1,0 +1,14 @@
+partdown 2
+part "Distance sensor" {
+  mass 2 g
+  bought
+  designation "Laser distance sensor board, 13 mm"
+  color "#3a2f63"
+  // rough: small time-of-flight board, facing down
+  sketch pcb_plan on xy { pcb = rect(13, 13, corner: 1) }
+  pcb = extrude(pcb_plan, 1.4)
+  sketch eye_plan on pcb.bottom { eye = rect(5, 2.6) }
+  eye = extrude(eye_plan, 1)
+  color eye "#c9ced6"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

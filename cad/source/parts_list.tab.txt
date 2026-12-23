@@ -1,0 +1,257 @@
+{
+ "title": "Parts list",
+ "about": "Every part, what it weighs and what it does",
+ "show": "model",
+ "format": "3.134",
+ "headline": "About {total as mass} in all",
+ "note": "Click a part to see its use. ~ marks an estimate.",
+ "look": "home",
+ "explode": 1,
+ "let": {
+  "w0": "hub.grams",
+  "w1": "arms.grams",
+  "w2": "mounts.grams",
+  "w3": "motors.grams",
+  "w4": "props_a.grams + props_b.grams",
+  "w5": "legs.grams",
+  "w6": "petals.grams",
+  "w7": "cells.grams",
+  "w8": "servos.grams + horns.grams",
+  "w9": "battery.grams",
+  "w10": "wiring.grams",
+  "w11": "charger.grams",
+  "w12": "board.grams",
+  "w13": "radio.grams",
+  "w14": "gps.grams",
+  "w15": "camera.grams",
+  "w16": "sensor.grams",
+  "w17": "locator.grams",
+  "w18": "dome.grams + belly.grams",
+  "w19": "seal.grams",
+  "w20": "shell_screws.grams + motor_screws_a.grams + motor_screws_b.grams + motor_screws_c.grams + motor_screws_d.grams + leg_screws.grams + board_screws.grams + pins_left.grams + pins_right.grams",
+  "total": "w0 + w1 + w2 + w3 + w4 + w5 + w6 + w7 + w8 + w9 + w10 + w11 + w12 + w13 + w14 + w15 + w16 + w17 + w18 + w19 + w20"
+ },
+ "rows": [
+  {
+   "name": "Hub",
+   "parts": [
+    "hub"
+   ],
+   "color": "#4b4a4c",
+   "value": "~{w0 as mass}",
+   "label": "Hub ~{w0 as mass}",
+   "note": "Holds everything together. The arms, petals, legs and boards all fix to it. Printed in PA12-CF. Estimate."
+  },
+  {
+   "name": "4 arm tubes",
+   "parts": [
+    "arms"
+   ],
+   "color": "#1f2124",
+   "value": "{w1 as mass}",
+   "label": "4 arm tubes {w1 as mass}",
+   "note": "Carry the motors. Bought carbon tube, stiffer than a printed arm. Weight from its size and density."
+  },
+  {
+   "name": "4 motor mounts",
+   "parts": [
+    "mounts"
+   ],
+   "color": "#6b6a6d",
+   "value": "~{w2 as mass}",
+   "label": "4 motor mounts ~{w2 as mass}",
+   "note": "Join each motor to its arm. Printed in PA12-CF. Estimate."
+  },
+  {
+   "name": "4 motors",
+   "parts": [
+    "motors"
+   ],
+   "color": "#8f959c",
+   "value": "{w3 as mass}",
+   "label": "4 motors {w3 as mass}",
+   "note": "Spin the propellers. 9.34 g each, from a listed 1404 motor."
+  },
+  {
+   "name": "4 propellers",
+   "parts": [
+    "props_a",
+    "props_b"
+   ],
+   "color": "#e7e2d6",
+   "value": "{w4 as mass}",
+   "label": "4 propellers {w4 as mass}",
+   "note": "Lift the robot. 1.61 g each, as listed. Two spin each way."
+  },
+  {
+   "name": "4 legs",
+   "parts": [
+    "legs"
+   ],
+   "color": "#b4532a",
+   "value": "~{w5 as mass}",
+   "label": "4 legs ~{w5 as mass}",
+   "note": "Keep the propellers off the ground. Printed in PA12-CF. Estimate."
+  },
+  {
+   "name": "4 petal frames",
+   "parts": [
+    "petals"
+   ],
+   "color": "#5a585b",
+   "value": "~{w6 as mass}",
+   "label": "4 petal frames ~{w6 as mass}",
+   "note": "Hold the solar cells, and fold up for flight. Printed in PA12-CF. Estimate."
+  },
+  {
+   "name": "Solar cells",
+   "parts": [
+    "cells"
+   ],
+   "color": "#1c2f5e",
+   "value": "~{w7 as mass}",
+   "label": "Solar cells ~{w7 as mass}",
+   "note": "Charge the battery, about 8 W in full sun. Worked out from the weight of a bare cell. Estimate."
+  },
+  {
+   "name": "Servos, horns",
+   "parts": [
+    "servos",
+    "horns"
+   ],
+   "color": "#2f6f86",
+   "value": "~{w8 as mass}",
+   "label": "Servos, horns ~{w8 as mass}",
+   "note": "Open and close the petals. Estimate."
+  },
+  {
+   "name": "Battery",
+   "parts": [
+    "battery"
+   ],
+   "color": "#3f7d5a",
+   "value": "~{w9 as mass}",
+   "label": "Battery ~{w9 as mass}",
+   "note": "Stores about 12 Wh. It sits low, to keep the robot steady. Estimate."
+  },
+  {
+   "name": "Wiring, plugs",
+   "parts": [
+    "wiring"
+   ],
+   "color": "#d9a021",
+   "value": "~{w10 as mass}",
+   "label": "Wiring, plugs ~{w10 as mass}",
+   "note": "Connects everything. Only the battery plug is drawn, but the weight covers all the wire. Estimate."
+  },
+  {
+   "name": "Solar charger",
+   "parts": [
+    "charger"
+   ],
+   "color": "#7a2f3a",
+   "value": "~{w11 as mass}",
+   "label": "Solar charger ~{w11 as mass}",
+   "note": "Charges the battery from the cells, and is meant to protect it. Estimate."
+  },
+  {
+   "name": "Flight board",
+   "parts": [
+    "board"
+   ],
+   "color": "#23262b",
+   "value": "{w12 as mass}",
+   "label": "Flight board {w12 as mass}",
+   "note": "Balances the robot and drives the motors. Includes the barometer. Weight as listed."
+  },
+  {
+   "name": "Radio, processor",
+   "parts": [
+    "radio"
+   ],
+   "color": "#2c5a4a",
+   "value": "~{w13 as mass}",
+   "label": "Radio, processor ~{w13 as mass}",
+   "note": "Sends short LoRa messages, and makes the decisions. Estimate."
+  },
+  {
+   "name": "GPS, compass",
+   "parts": [
+    "gps"
+   ],
+   "color": "#2b3f73",
+   "value": "~{w14 as mass}",
+   "label": "GPS, compass ~{w14 as mass}",
+   "note": "Finds position and heading. It sits high, away from the power wires. Estimate."
+  },
+  {
+   "name": "Camera",
+   "parts": [
+    "camera"
+   ],
+   "color": "#26282c",
+   "value": "~{w15 as mass}",
+   "label": "Camera ~{w15 as mass}",
+   "note": "Looks for shelter and landing spots. Estimate."
+  },
+  {
+   "name": "Distance sensor",
+   "parts": [
+    "sensor"
+   ],
+   "color": "#3a2f63",
+   "value": "~{w16 as mass}",
+   "label": "Distance sensor ~{w16 as mass}",
+   "note": "Measures height above the ground for landing. Estimate."
+  },
+  {
+   "name": "Backup locator",
+   "parts": [
+    "locator"
+   ],
+   "color": "#e6e3da",
+   "value": "~{w17 as mass}",
+   "label": "Backup locator ~{w17 as mass}",
+   "note": "Helps you find it if the main battery dies. Estimate."
+  },
+  {
+   "name": "Dome and belly",
+   "parts": [
+    "dome",
+    "belly"
+   ],
+   "color": "#d9bd8f",
+   "value": "~{w18 as mass}",
+   "label": "Dome and belly ~{w18 as mass}",
+   "note": "Keep out rain and dust. Printed in foamed LW-ASA, at about half the density of solid plastic. Estimate."
+  },
+  {
+   "name": "Seal, coating",
+   "parts": [
+    "seal"
+   ],
+   "color": "#7b8791",
+   "value": "~{w19 as mass}",
+   "label": "Seal, coating ~{w19 as mass}",
+   "note": "Seals the dome to the hub. The weight includes waterproof coating for the boards. Estimate."
+  },
+  {
+   "name": "Screws, pins",
+   "parts": [
+    "shell_screws",
+    "motor_screws_a",
+    "motor_screws_b",
+    "motor_screws_c",
+    "motor_screws_d",
+    "leg_screws",
+    "board_screws",
+    "pins_left",
+    "pins_right"
+   ],
+   "color": "#c4c8cd",
+   "value": "{w20 as mass}",
+   "label": "Screws, pins {w20 as mass}",
+   "note": "24 short screws, 4 long ones and 8 hinge pins. Weight from their size in steel."
+  }
+ ]
+}

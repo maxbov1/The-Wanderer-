@@ -1,0 +1,16 @@
+partdown 2
+part "Petal servo" {
+  mass 2.3 g
+  bought
+  designation "Micro servo, 2 to 2.5 g class"
+  color "#2f6f86"
+  // rough: outline of a 2 g class micro servo
+  sketch case_plan on xy { case = rect(8, 19, corner: 0.8) }
+  case = extrude(case_plan, 9)
+  sketch shaft_plan on case.back at [0, 0, 4.5] { boss = circle(d: 5) }
+  boss = extrude(shaft_plan, 2)
+  sketch output_plan on boss.end at [0, 0, 4.5] { output = circle(d: 2.5) }
+  output = extrude(output_plan, 3.2)
+  color output.sides "#d8d4c8"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

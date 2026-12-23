@@ -1,0 +1,1 @@
+{"views": [{"name": "Exploded", "explode": 0.8}, {"name": "Inside", "look": "right", "section": {"axis": "x", "at": 0.5}}, {"name": "See-through", "ghost": true}]}

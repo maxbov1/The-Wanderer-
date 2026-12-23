@@ -1,0 +1,13 @@
+partdown 2
+part "Battery" {
+  mass 70 g
+  bought
+  designation "2-cell lithium pack, about 12 Wh"
+  color "#3f7d5a"
+  // rough: typical size for this capacity
+  sketch pack_plan on xy { pack = rect(70, 35, corner: 3) }
+  pack = extrude(pack_plan, 18)
+  soft_top = fillet(edges(pack.top, pack.sides), 1.5)
+  soft_bottom = fillet(edges(pack.bottom, pack.sides), 1.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}
