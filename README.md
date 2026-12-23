@@ -28,6 +28,46 @@ STL files are in millimetres and carry no material or slicer settings.
 
 The hub needs supports, and the dome and belly need a little.
 
+## Open the 3D files locally
+
+### Quick look: F3D
+
+[F3D](https://f3d.app) is a small, free viewer that opens both STEP and STL files.
+
+| System | Install |
+|---|---|
+| macOS | `brew install f3d` |
+| Windows (with Chocolatey) | `choco install f3d` |
+| Debian or Ubuntu | `sudo apt install f3d` |
+
+Then, from the terminal:
+
+```bash
+git clone https://github.com/maxbov1/The-Wanderer-.git
+cd The-Wanderer-
+
+f3d cad/step/wanderer_assembly.step   # the whole robot
+f3d cad/stl/hub.stl                   # one printed part
+```
+
+If F3D says it can't read the STEP file, load its CAD plugin:
+
+```bash
+f3d --load-plugins=occt cad/step/wanderer_assembly.step
+```
+
+### Measure, section, hide or edit parts: FreeCAD
+
+[FreeCAD](https://www.freecad.org) is a free, full CAD program, and a much larger install.
+
+| System | Install | Open the robot |
+|---|---|---|
+| macOS | `brew install --cask freecad` | `open -a FreeCAD cad/step/wanderer_assembly.step` |
+| Linux (with snap) | `sudo snap install freecad` | `freecad cad/step/wanderer_assembly.step` |
+| Windows | Installer from freecad.org | File > Open, then choose the STEP file |
+
+These programs show the shapes only. Part weights and uses are in `parts_inventory.csv`, and the assembly steps are in `docs/engineering_spec.md`. The labelled parts view, animated assembly and flight simulation run only on the 3D Builds page in Claude.
+
 ## Using git
 
 Git suits this project: the notes, parts list and design source are plain text, so changes show line by line.
