@@ -1,12 +1,12 @@
 part,quantity,unit_g,total_g,weight_basis,material_or_spec,how_made,use,print_file
-Hub,1,28.75,28.75,estimate,PA12-CF,3D print,"Holds everything together: arms, petals, legs and boards fix to it",hub.stl
+Hub,1,28.75,28.75,estimate,PA12-CF,3D print,"Holds everything together: arms, petals, legs and boards fix to it",cad/stl/hub.stl
 Arm tube,4,1.64,6.54,size and density,"Carbon tube 5 x 3 mm, 84 mm long",buy and cut,Carries a motor; stiffer than a printed arm,
-Motor mount,4,1.73,6.90,estimate,PA12-CF,3D print,Joins a motor to its arm,motor_mount.stl
-Leg,4,1.87,7.48,estimate,PA12-CF,3D print,Keeps the propellers off the ground,leg.stl
+Motor mount,4,1.73,6.90,estimate,PA12-CF,3D print,Joins a motor to its arm,cad/stl/motor_mount.stl
+Leg,4,1.87,7.48,estimate,PA12-CF,3D print,Keeps the propellers off the ground,cad/stl/leg.stl
 Motor,4,9.34,37.36,listed weight,1404 brushless motor,buy,Turns a propeller,
 Propeller,4,1.61,6.44,listed weight,"4 x 2.4 inch, two blades",buy,Lifts the robot; two turn each way,
 Flight board,1,4.90,4.90,listed weight,F405 all-in-one board with motor drivers and barometer,buy,Balances the robot and drives the motors,
-Petal frame,4,6.29,25.18,estimate,PA12-CF,3D print,Holds solar cells and folds up for flight,petal_frame.stl
+Petal frame,4,6.29,25.18,estimate,PA12-CF,3D print,Holds solar cells and folds up for flight,cad/stl/petal_frame.stl
 Solar cell panel,4,5.30,21.20,estimate,"Back-contact silicon, cut and laminated",buy and cut,Charges the battery; about 8 W in all in full sun,
 Petal servo,4,2.30,9.20,estimate,2 to 2.5 g micro servo,buy,Opens and closes a petal,
 Servo horn,4,0.20,0.80,estimate,Comes with the servo,buy,Keys the servo to the petal,
@@ -18,8 +18,8 @@ GPS and compass,1,3.00,3.00,estimate,M10 micro GPS,buy,Finds position and headin
 Camera,1,3.00,3.00,estimate,8.5 mm camera module,buy,Looks for shelter and landing spots,
 Distance sensor,1,2.00,2.00,estimate,13 mm laser sensor board,buy,Measures height for landing,
 Backup locator,1,4.00,4.00,estimate,Self-powered beacon,buy,Helps you find it if the battery dies,
-Dome shell,1,11.53,11.53,estimate,Foamed LW-ASA,3D print,Sheds rain and lets radio through,dome.stl
-Belly shell,1,10.95,10.95,estimate,Foamed LW-ASA,3D print,Carries the battery and closes the bottom,belly.stl
+Dome shell,1,11.53,11.53,estimate,Foamed LW-ASA,3D print,Sheds rain and lets radio through,cad/stl/dome.stl
+Belly shell,1,10.95,10.95,estimate,Foamed LW-ASA,3D print,Carries the battery and closes the bottom,cad/stl/belly.stl
 Seal and board coating,1,5.00,5.00,estimate,"Silicone ring 98 x 94 x 1 mm, brush-on coating",buy,Meant to keep rain out of the dome joint,
 Screw M2 x 5,24,0.22,5.36,size and density,"Stainless, button head",buy,"Fixes the motors, legs and flight board",
 Screw M2 x 14,4,0.45,1.79,size and density,"Stainless, button head",buy,"Clamps belly, hub and dome together",
